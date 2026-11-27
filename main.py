@@ -2,8 +2,13 @@ from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import cv2
 import numpy as np
+from fastapi.responses import FileResponse
 
 app = FastAPI()
+
+@app.get("/")
+async def home():
+    return FileResponse("index.html")
 
 # เปิดทางให้หน้าเว็บในเครื่อง (Frontend) สามารถส่งข้อมูลข้ามมาหา Python ได้ (ป้องกันการโดนบล็อก CORS)
 app.add_middleware(
